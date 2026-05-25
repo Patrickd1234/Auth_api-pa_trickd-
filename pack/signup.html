@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="card">
+    <div class="card-logo">🔐</div>
+    <h1>Create Account</h1>
+    <p class="subtitle">Sign up to get your auth token</p>
+
+    <div class="alert error" id="errorAlert"></div>
+    <div class="alert success" id="successAlert"></div>
+
+    <div class="input-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="you@example.com"/>
+    </div>
+    <div class="input-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Min 8 characters"/>
+    </div>
+
+    <button class="btn" id="signupBtn" onclick="handleSignup()">Create Account</button>
+
+    <div class="divider">or</div>
+
+    <a href="login.html"><button class="btn btn-outline">Already have an account? Login</button></a>
+  </div>
+
+  <script>
+    async function handleSignup() {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const btn = document.getElementById('signupBtn');
+      const errorAlert = document.getElementById('errorAlert');
+      const successAlert = document.getElementById('successAlert');
+
+      // Hide alerts
+      errorAlert.classList.remove('show');
+      successAlert.classList.remove('show');
+
+      // Basic frontend check
+      if (!email || !password) {
+        errorAlert.textContent = 'Please fill in all fields.';
+        errorAlert.classList.add('show');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Creating account...';
+
+      try {
+        const res = await fetch('/api/auth/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password }),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          const msg = data.error?.details
+            ? data.error.details.map(d => d.msg).join(', ')
+            : data.error?.message || 'Signup failed.';
+          errorAlert.textContent = msg;
+          errorAlert.classList.add('show');
+        } else {
+          successAlert.textContent = 'Account created! Redirecting to login...';
+          successAlert.classList.add('show');
+          setTimeout(() => window.location.href = 'login.html', 1500);
+        }
+      } catch (err) {
+        errorAlert.textContent = 'Network error. Is the server running?';
+        errorAlert.classList.add('show');
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Create Account';
+    }
+  </script>
+</body>
+</html>

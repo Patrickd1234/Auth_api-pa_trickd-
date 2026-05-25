@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body { display: block; padding: 2rem 1rem; background: var(--bg); }
+
+    .dashboard { max-width: 680px; margin: 0 auto; }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .topbar-brand .logo {
+      width: 36px; height: 36px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+
+    .logout-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: auto;
+      margin: 0;
+    }
+
+    .logout-btn:hover { border-color: var(--red); color: var(--red); transform: none; }
+
+    /* ── WELCOME CARD ── */
+    .welcome-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .avatar {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .welcome-text h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .welcome-text p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #22c55e18;
+      border: 1px solid #22c55e35;
+      color: var(--green);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      margin-top: 0.5rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 7px; height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    /* ── INFO CARDS ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem;
+    }
+
+    .info-card .info-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+
+    .info-card .info-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .timer-value {
+      font-size: 1.8rem !important;
+      font-weight: 700 !important;
+      color: var(--accent) !important;
+      font-family: 'Inter', monospace;
+      letter-spacing: -0.02em;
+    }
+
+    .timer-value.warning { color: #f59e0b !important; }
+    .timer-value.danger { color: var(--red) !important; }
+
+    .timer-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ── TOKEN CARD ── */
+    .token-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .token-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .token-header .info-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.3rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
+      width: auto;
+      margin: 0;
+    }
+
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); transform: none; }
+    .copy-btn.copied { border-color: var(--green); color: var(--green); }
+
+    .token-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      word-break: break-all;
+      line-height: 1.6;
+    }
+
+    .token-parts span { opacity: 0.5; }
+    .token-parts .part1 { color: #f59e0b; opacity: 1; }
+    .token-parts .part2 { color: var(--green); opacity: 1; }
+    .token-parts .part3 { color: var(--accent); opacity: 1; }
+
+    /* ── PROGRESS BAR ── */
+    .progress-wrap {
+      margin-top: 1rem;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 10px;
+      transition: width 1s linear, background 1s;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="topbar-brand">
+        <div class="logo">🔐</div>
+        AuthAPI
+      </div>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <!-- WELCOME CARD -->
+    <div class="welcome-card">
+      <div class="avatar" id="avatar">👤</div>
+      <div class="welcome-text">
+        <h1 id="welcomeMsg">Welcome back!</h1>
+        <p id="userEmail">Loading...</p>
+        <div class="status-badge">
+          <div class="status-dot"></div>
+          Active Session
+        </div>
+      </div>
+    </div>
+
+    <!-- INFO GRID -->
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-label">⏱ Token Expires In</div>
+        <div class="timer-value" id="timerDisplay">--:--</div>
+        <div class="timer-sub" id="timerSub">Calculating...</div>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>0</span>
+            <span>1 hour</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-label">👤 Logged In As</div>
+        <div class="info-value" id="emailDisplay">...</div>
+        <div style="margin-top: 0.8rem">
+          <div class="info-label">🪪 User ID</div>
+          <div class="info-value" id="userIdDisplay">...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOKEN CARD -->
+    <div class="token-card">
+      <div class="token-header">
+        <div class="info-label">🔑 Your JWT Token</div>
+        <button class="copy-btn" id="copyBtn" onclick="copyToken()">Copy</button>
+      </div>
+      <div class="token-box">
+        <div class="token-parts" id="tokenDisplay">Loading token...</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const token = localStorage.getItem('token');
+    const userEmail = localStorage.getItem('userEmail');
+
+    // Redirect to login if no token
+    if (!token) {
+      window.location.href = 'login.html';
+    }
+
+    // ── DECODE JWT (without verifying — just reading payload) ──
+    function decodeJWT(token) {
+      try {
+        const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+        return JSON.parse(atob(base64));
+      } catch {
+        return null;
+      }
+    }
+
+    // ── FORMAT TIME ──
+    function formatTime(seconds) {
+      const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+      const s = Math.floor(seconds % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    // ── COLOUR TOKEN PARTS ──
+    function colourToken(token) {
+      const parts = token.split('.');
+      return `<span class="part1">${parts[0]}</span><span>.</span><span class="part2">${parts[1]}</span><span>.</span><span class="part3">${parts[2]}</span>`;
+    }
+
+    // ── COPY TOKEN ──
+    function copyToken() {
+      navigator.clipboard.writeText(token);
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+    }
+
+    // ── LOGOUT ──
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('userEmail');
+      window.location.href = 'login.html';
+    }
+
+    // ── INIT PAGE ──
+    const payload = decodeJWT(token);
+
+    if (payload) {
+      const email = userEmail || payload.email || 'Unknown';
+      const username = email.split('@')[0];
+
+      document.getElementById('welcomeMsg').textContent = `Welcome back, ${username}!`;
+      document.getElementById('userEmail').textContent = email;
+      document.getElementById('emailDisplay').textContent = email;
+      document.getElementById('userIdDisplay').textContent = payload.id || 'N/A';
+      document.getElementById('avatar').textContent = username.charAt(0).toUpperCase();
+      document.getElementById('tokenDisplay').innerHTML = colourToken(token);
+
+      const totalDuration = payload.exp - payload.iat; // total token lifetime in seconds
+
+      // ── COUNTDOWN TIMER ──
+      function updateTimer() {
+        const now = Math.floor(Date.now() / 1000);
+        const remaining = payload.exp - now;
+
+        if (remaining <= 0) {
+          document.getElementById('timerDisplay').textContent = '00:00';
+          document.getElementById('timerDisplay').className = 'timer-value danger';
+          document.getElementById('timerSub').textContent = 'Token has expired — please login again.';
+          document.getElementById('progressFill').style.width = '0%';
+          clearInterval(timerInterval);
+          setTimeout(() => {
+            logout();
+          }, 2000);
+          return;
+        }
+
+        const timerEl = document.getElementById('timerDisplay');
+        timerEl.textContent = formatTime(remaining);
+
+        // Colour changes as token nears expiry
+        if (remaining < 300) {
+          timerEl.className = 'timer-value danger';
+        } else if (remaining < 600) {
+          timerEl.className = 'timer-value warning';
+        } else {
+          timerEl.className = 'timer-value';
+        }
+
+        const percent = (remaining / totalDuration) * 100;
+        document.getElementById('progressFill').style.width = percent + '%';
+
+        if (remaining < 300) {
+          document.getElementById('progressFill').style.background = '#ef4444';
+        } else if (remaining < 600) {
+          document.getElementById('progressFill').style.background = '#f59e0b';
+        } else {
+          document.getElementById('progressFill').style.background = 'var(--accent)';
+        }
+
+        const mins = Math.floor(remaining / 60);
+        document.getElementById('timerSub').textContent =
+          `Expires in ${mins} minute${mins !== 1 ? 's' : ''}`;
+      }
+
+      updateTimer();
+      const timerInterval = setInterval(updateTimer, 1000);
+    }
+  </script>
+</body>
+</html>
